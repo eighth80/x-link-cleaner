@@ -1,4 +1,4 @@
-# X 파라미터 제거 (x-link-cleaner)
+# X 파라미터 제거 (x-param-remover)
 
 [한국어](#한국어) | [日本語](#日本語)
 
@@ -23,7 +23,7 @@ https://x.com/mikangne/status/2008231076532232598?s=20&t=Xk3pQz8vLm2Nf7aR
 - 외부 서버 통신 없음 (권한: `storage` 만 사용)
 
 ### 설치
-1. [Releases](../../releases/latest)에서 `x-link-cleaner-vX.X.X.zip` 다운로드 후 압축 해제
+1. [Releases](../../releases/latest)에서 `x-param-remover-vX.X.X.zip` 다운로드 후 압축 해제
 2. 크롬 주소창에 `chrome://extensions` 입력
 3. 오른쪽 위 **개발자 모드** 켜기
 4. **압축해제된 확장 프로그램을 로드합니다** → 압축 푼 폴더 선택
@@ -33,9 +33,12 @@ https://x.com/mikangne/status/2008231076532232598?s=20&t=Xk3pQz8vLm2Nf7aR
 
 ### 직접 빌드
 ```bash
-bash scripts/build.sh   # → dist/x-link-cleaner-v<버전>.zip
+bash scripts/build.sh   # → dist/x-param-remover-v<버전>.zip
 ```
-`v1.0.0` 같은 태그를 푸시하거나 GitHub에서 Release를 발행하면, GitHub Actions가 자동으로 빌드해서 Release에 zip을 첨부합니다.
+### 새 버전 내는 법
+1. `CHANGELOG.md` 맨 위에 `## v1.2.0` 같은 항목과 수정사항을 적고 커밋
+2. GitHub에서 같은 태그(`v1.2.0`)로 Release 발행
+3. GitHub Actions가 자동으로 빌드 → zip 첨부 + CHANGELOG 내용을 Release 설명에 넣어 줌
 
 ---
 
@@ -53,13 +56,16 @@ bash scripts/build.sh   # → dist/x-link-cleaner-v<버전>.zip
 - 外部通信なし（権限は`storage`のみ）
 
 ### インストール
-1. [Releases](../../releases/latest)から`x-link-cleaner-vX.X.X.zip`をダウンロードして解凍
+1. [Releases](../../releases/latest)から`x-param-remover-vX.X.X.zip`をダウンロードして解凍
 2. `chrome://extensions` を開く
 3. 右上の **デベロッパーモード** をオン
 4. **パッケージ化されていない拡張機能を読み込む** → 解凍したフォルダを選択
 5. 開いているXのタブを再読み込み
 
 ---
+
+## 변경 내역 / 変更履歴
+[CHANGELOG.md](CHANGELOG.md)
 
 ## License
 [MIT](LICENSE)

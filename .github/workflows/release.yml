@@ -25,14 +25,19 @@ jobs:
       - name: Build zip
         run: bash scripts/build.sh
 
+      - name: Release notes from CHANGELOG.md
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: bash scripts/release-notes.sh "$GITHUB_REF_NAME"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: x-link-cleaner
+          name: x-param-remover
           path: dist/*.zip
 
-      - name: Create release
+      - name: Create / update release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: ${{ github.ref_name }}
+          body_path: dist/release-notes.md
           files: dist/*.zip
-          generate_release_notes: true
