@@ -34,7 +34,7 @@ https://x.com/user/status/2130314507486687642?a=x8VKgINPAUZrpREjc88&s=20
 ```bash
 bash scripts/build.sh   # → dist/x-link-cleaner-v<버전>.zip
 ```
-`v1.0.0` 같은 태그를 푸시하면 GitHub Actions가 자동으로 빌드해서 Release에 올립니다.
+`v1.0.0` 같은 태그를 푸시하거나 GitHub에서 Release를 발행하면, GitHub Actions가 자동으로 빌드해서 Release에 zip을 첨부합니다.
 
 ---
 
