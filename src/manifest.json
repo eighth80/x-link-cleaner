@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "X 링크 클리너",
+  "version": "1.0.0",
+  "description": "X(트위터) 링크를 복사할 때 ? 뒤에 붙는 추적 값(?s=20, ?t=… 등)을 자동으로 지웁니다.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html", "default_title": "X 링크 클리너" },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://mobile.x.com/*", "https://mobile.twitter.com/*"],
+      "js": ["clean.js", "main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://mobile.x.com/*", "https://mobile.twitter.com/*"],
+      "js": ["clean.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
