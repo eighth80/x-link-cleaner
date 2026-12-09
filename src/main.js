@@ -2,6 +2,20 @@
 (function () {
   const on = () => document.documentElement.dataset.xLinkClean !== "off";
   const clean = window.__xLinkClean;
+  // "다른 방법으로 공유"(Web Share API) 정리
+  if (navigator.share) {
+    const origShare = navigator.share.bind(navigator);
+    navigator.share = function (data) {
+      if (on() && data && typeof data === "object") {
+        data = Object.assign({}, data);
+        if (typeof data.url === "string") data.url = clean(data.url);
+        if (typeof data.text === "string") data.text = clean(data.text);
+        if (typeof data.title === "string") data.title = clean(data.title);
+      }
+      return origShare(data);
+    };
+  }
+
   const cb = navigator.clipboard;
   if (!cb) return;
 
