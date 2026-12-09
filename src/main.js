@@ -1,11 +1,21 @@
 // 페이지 쪽: X의 "링크 복사" 버튼(navigator.clipboard)을 가로채서 정리
 (function () {
   const on = () => document.documentElement.dataset.xLinkClean !== "off";
-  const URL_RE = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[^\s?#"'<>]*[?#][^\s"'<>]*/gi;
-  const clean = (text) =>
-    typeof text === "string" && /[?#]/.test(text)
-      ? text.replace(URL_RE, (u) => u.split(/[?#]/)[0])
-      : text;
+  const getEmbed = () => document.documentElement.dataset.xLinkEmbed || "";
+  // x.com 링크: ? 뒤 추적 값 제거 + (선택) 임베드 도메인으로 변환
+  const URL_RE = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[^\s"'<>]*/gi;
+  const clean = (text) => {
+    if (typeof text !== "string" || !/(?:x|twitter)\.com\//i.test(text)) return text;
+    const embed = getEmbed();
+    return text.replace(URL_RE, (u) => {
+      let out = u.split(/[?#]/)[0];
+      if (embed && /\/status\/\d+/.test(out)) {
+        out = out.replace(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com/i, "https://" + embed);
+      }
+      return out;
+    });
+  };
+
   // "다른 방법으로 공유"(Web Share API) 정리
   if (navigator.share) {
     const origShare = navigator.share.bind(navigator);

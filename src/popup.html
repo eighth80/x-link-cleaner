@@ -3,16 +3,23 @@
 <head>
 <meta charset="utf-8">
 <style>
-  body { width: 250px; font: 13px/1.5 system-ui, "Malgun Gothic", sans-serif; margin: 12px; color: #0f1419; }
+  body { width: 260px; font: 13px/1.5 system-ui, "Malgun Gothic", sans-serif; margin: 12px; color: #0f1419; }
   h1 { font-size: 14px; margin: 0 0 10px; }
-  label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-  .ex { color: #536471; font-size: 11px; margin-top: 8px; word-break: break-all; }
+  h2 { font-size: 12px; margin: 12px 0 4px; color: #536471; font-weight: 600; }
+  label { display: flex; align-items: center; gap: 6px; cursor: pointer; margin: 3px 0; }
+  .ex { color: #536471; font-size: 11px; margin-top: 10px; word-break: break-all; }
 </style>
 </head>
 <body>
   <h1>X 링크 클리너</h1>
-  <label><input type="checkbox" id="enabled"> 켜기</label>
-  <div class="ex">x.com/…/status/123<s>?s=20&amp;t=abc</s><br>→ x.com/…/status/123</div>
+  <label><input type="checkbox" id="enabled"> 켜기 (? 뒤 추적 값 제거)</label>
+
+  <h2>복사할 때 도메인</h2>
+  <label><input type="radio" name="embed" value=""> x.com 그대로</label>
+  <label><input type="radio" name="embed" value="fxtwitter.com"> fxtwitter.com (임베드)</label>
+  <label><input type="radio" name="embed" value="fixupx.com"> fixupx.com (임베드)</label>
+
+  <div class="ex" id="ex"></div>
   <script src="popup.js"></script>
 </body>
 </html>
