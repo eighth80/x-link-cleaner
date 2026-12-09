@@ -1,7 +1,11 @@
 // 페이지 쪽: X의 "링크 복사" 버튼(navigator.clipboard)을 가로채서 정리
 (function () {
   const on = () => document.documentElement.dataset.xLinkClean !== "off";
-  const clean = window.__xLinkClean;
+  const URL_RE = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[^\s?#"'<>]*[?#][^\s"'<>]*/gi;
+  const clean = (text) =>
+    typeof text === "string" && /[?#]/.test(text)
+      ? text.replace(URL_RE, (u) => u.split(/[?#]/)[0])
+      : text;
   // "다른 방법으로 공유"(Web Share API) 정리
   if (navigator.share) {
     const origShare = navigator.share.bind(navigator);
