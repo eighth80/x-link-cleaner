@@ -5,8 +5,8 @@
 X(트위터)에서 링크를 복사할 때 `?` 뒤에 붙는 추적 값을 자동으로 지워 주는 크롬 확장 프로그램입니다.
 
 ```
-https://x.com/user/status/2130314507486687642?a=x8VKgINPAUZrpREjc88&s=20
-→ https://x.com/user/status/2130314507486687642
+https://x.com/mikangne/status/2008231076532232598?s=20&t=Xk3pQz8vLm2Nf7aR
+→ https://x.com/mikangne/status/2008231076532232598
 ```
 
 ---
