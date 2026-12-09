@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "X 링크 클리너",
-  "version": "1.1.0",
+  "name": "X 파라미터 제거",
+  "version": "1.1.1",
   "description": "X(트위터) 링크를 복사할 때 ? 뒤 추적 값(?s=20 등)을 지우고, fxtwitter 임베드 링크로 바꿀 수도 있습니다.",
   "permissions": ["storage"],
-  "action": { "default_popup": "popup.html", "default_title": "X 링크 클리너" },
+  "action": { "default_popup": "popup.html", "default_title": "X 파라미터 제거" },
   "content_scripts": [
     {
       "matches": ["https://x.com/*", "https://twitter.com/*", "https://mobile.x.com/*", "https://mobile.twitter.com/*"],
